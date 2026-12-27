@@ -116,21 +116,21 @@ Train and evaluate audio-to-visual and visual-to-audio retrieval using one IPC=2
 
 ```bash
 # Download
-bash scripts/download_retrieval_data.sh VGG_subset 0
+bash scripts/download_retrieval_data.sh VGG_subset 1
 
 # Train
 python train_retrieval.py --dataset VGG_subset \
-  --syn-data data/syn_data/VGG_subset_ipc20 --experiment 0 \
-  --output outputs/retrieval/vgg_subset_exp0.pt
+  --syn-data data/syn_data/VGG_subset_ipc20 --experiment 1 \
+  --output outputs/retrieval/vgg_subset_exp1.pt
 
 # Evaluate
 python evaluate_retrieval.py \
-  --checkpoint outputs/retrieval/vgg_subset_exp0.pt \
+  --checkpoint outputs/retrieval/vgg_subset_exp1.pt \
   --test-data data/retrieval_data/vgg_subset_5_per_class.pt
 
 # Visualize (use --direction v2a for visual-to-audio)
 python visualize_retrieval.py \
-  --checkpoint outputs/retrieval/vgg_subset_exp0.pt \
+  --checkpoint outputs/retrieval/vgg_subset_exp1.pt \
   --test-data data/retrieval_data/vgg_subset_5_per_class.pt \
   --direction a2v --query-index 0 --output outputs/retrieval/a2v.png
 ```
