@@ -7,3 +7,4 @@ data/log/*.txt
 __pycache__
 
 wandb/
+outputs/retrieval/
